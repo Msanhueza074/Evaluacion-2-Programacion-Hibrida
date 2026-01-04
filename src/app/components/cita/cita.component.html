@@ -1,0 +1,16 @@
+<div class="card" *ngIf="cita">
+  <p class="frase">
+    {{ cita.frase }}
+  </p>
+
+  <p class="autor">
+    {{ cita.autor }}
+  </p>
+
+  <button
+    *ngIf="permitirEliminar"
+    class="delete"
+    (click)="onEliminar()">
+    🗑
+  </button>
+</div>

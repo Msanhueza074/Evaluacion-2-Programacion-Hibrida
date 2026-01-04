@@ -1,0 +1,61 @@
+<header class="header">
+  <button class="volver" routerLink="/home">
+    ← Volver
+  </button>
+  <span>Gestión de citas</span>
+</header>
+
+<div class="container">
+
+  <div class="card">
+<h3>Crea una nueva cita</h3>
+
+<!-- FRASE -->
+<input
+  type="text"
+  placeholder="Cita"
+  [(ngModel)]="nuevaCita.frase"
+  name="frase"
+  #frase="ngModel"
+  required
+  minlength="5">
+
+<div class="error" *ngIf="frase.invalid && frase.touched">
+  ❌ La frase es obligatoria y debe tener al menos 5 caracteres.
+</div>
+
+<!-- AUTOR -->
+<input
+  type="text"
+  placeholder="Autor"
+  [(ngModel)]="nuevaCita.autor"
+  name="autor"
+  #autor="ngModel"
+  required
+  minlength="2">
+
+<div class="error" *ngIf="autor.invalid && autor.touched">
+  ❌ El autor es obligatorio y debe tener al menos 2 caracteres.
+</div>
+
+<!-- BOTÓN -->
+<button
+  class="agregar"
+  (click)="agregar()"
+  [disabled]="frase.invalid || autor.invalid">
+  AGREGAR +
+</button>
+
+  </div>
+
+  <div class="list">
+    <div class="item" *ngFor="let cita of citas; let i = index">
+      <div class="texto">
+        <p>{{ cita.frase }}</p>
+        <small>{{ cita.autor }}</small>
+      </div>
+      <button class="eliminar" (click)="eliminar(i)">🗑</button>
+    </div>
+  </div>
+
+</div>

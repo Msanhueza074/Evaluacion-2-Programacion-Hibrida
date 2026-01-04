@@ -1,0 +1,27 @@
+.card {
+  width: 300px;
+  padding: 20px;
+  background: #eeeeee;
+  border-radius: 4px;
+  position: relative;
+}
+
+.frase {
+  color: #3f51b5;
+  font-size: 15px;
+}
+
+.autor {
+  text-align: right;
+  font-style: italic;
+  font-size: 13px;
+}
+
+.delete {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}

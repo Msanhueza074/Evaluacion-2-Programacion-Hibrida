@@ -1,0 +1,15 @@
+
+<header class="header">
+  <span>Citas</span>
+  <a routerLink="/configuraciones" class="icon">⚙</a>
+</header>
+
+<div class="content">
+  <app-cita
+    [cita]="cita"
+    [permitirEliminar]="settingsService.permitirEliminarInicio"
+    (eliminar)="eliminarCita()">
+  </app-cita>
+</div>
+
+<a routerLink="/gestion-citas" class="fab">+</a>

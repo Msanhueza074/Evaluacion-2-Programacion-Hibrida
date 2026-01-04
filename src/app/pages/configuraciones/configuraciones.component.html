@@ -1,0 +1,15 @@
+<h2>Configuraciones</h2>
+
+<label>
+  <input
+    type="checkbox"
+    [(ngModel)]="settingsService.permitirEliminarInicio"
+    (change)="settingsService.guardar()">
+  Permitir eliminar citas en el inicio
+</label>
+
+<br><br>
+
+<button class="volver" routerLink="/home">
+  ← Volver
+</button>
